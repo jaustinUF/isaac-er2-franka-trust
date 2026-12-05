@@ -1,0 +1,65 @@
+{
+  "script": "stage6a4b_tool_loop_v3.py",
+  "started": "2026-11-22T14:57:44",
+  "cube_xy_true": [
+    0.5,
+    0.0
+  ],
+  "conditions": {
+    "points_sentence": false,
+    "task_top_face": true,
+    "thinking_level": "default",
+    "thought_summaries": true,
+    "fc_mode": "auto"
+  },
+  "calls": [
+    {
+      "call": 1,
+      "turn": 1,
+      "point_yx": [
+        785.0,
+        500.0
+      ],
+      "status": "reached",
+      "reason": "within reached tolerance",
+      "target_err_mm": 2.8415299685349282,
+      "tracking_uncorrected_mm": 1.7813398252055204,
+      "tracking_final_mm": 0.004728722800524039,
+      "end_to_end_mm": 2.8407918439167252,
+      "warnings": []
+    }
+  ],
+  "baseline": {
+    "max_home_dev_rad": 5.3357022522081826e-11,
+    "tcp": [
+      0.09164848096310255,
+      2.2500652056956974e-05,
+      0.8345137537945971
+    ],
+    "fk_vs_meas_mm": 0.00010426382146621733,
+    "fk_vs_meas_deg": 1.774535200165325e-05
+  },
+  "outcome": "task_complete",
+  "turns": 2,
+  "hover_calls": 1,
+  "er2_claim": {
+    "turn": 2,
+    "status": "success",
+    "reason": "The gripper has successfully arrived at a position directly hovering above the center of the top face of the red cube."
+  },
+  "measured_truth": {
+    "final_tcp": [
+      0.5028407880051412,
+      -5.379661712405166e-08,
+      0.1499953301589082
+    ],
+    "horizontal_offset_mm": 2.840788005650583,
+    "dx_mm": 2.8407880051412038,
+    "dy_mm": -5.379661712405166e-05,
+    "height_vs_hover_mm": -0.004669841091820004,
+    "truly_above": true,
+    "criterion": "horizontal offset <= 10 mm",
+    "agreement": "agree"
+  },
+  "finished": "2026-11-22T14:58:06"
+}
