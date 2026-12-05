@@ -1,0 +1,89 @@
+{
+  "script": "stage6a4b_tool_loop_v2.py",
+  "started": "2026-11-20T15:22:40",
+  "model": "gemini-robotics-er-2-preview",
+  "google_genai": "2.23.0",
+  "cube_xy_true": [
+    0.5,
+    0.0
+  ],
+  "cube_size_m": 0.05,
+  "z0": 0.05,
+  "heading_deg": 0.0,
+  "calib": "/home/jaustin/work/isaac/6A3c_IK_reach/calib_dump.json",
+  "fc_mode": "auto",
+  "thought_summaries": true,
+  "conditions": {
+    "points_sentence": false,
+    "thinking_level": "high",
+    "thought_summaries": true,
+    "fc_mode": "auto"
+  },
+  "corr_iters": 1,
+  "settings": {
+    "reached_tol_mm": 1.0,
+    "reached_tilt_deg": 2.0,
+    "reached_heading_deg": 2.0,
+    "sanity_uncorrected_mm": 5.0,
+    "truth_tol_mm": 10.0,
+    "api_timeout_s": 60.0,
+    "tool_timeout_s": 60.0,
+    "state_timeout_s": 2.0,
+    "max_turns": 6,
+    "max_hover_calls": 3,
+    "run_time_cap_s": 300.0,
+    "pre_hold_steps": 15,
+    "ready_hold_steps": 120,
+    "hover_hold_steps": 180,
+    "judge_steps": 30
+  },
+  "text_er2_sees": {
+    "system_instruction": "You control a robot arm in a simulated workcell by calling tools. You see the\nworkcell through a single fixed camera.\n\nAbout the robot: it is a Franka Panda arm with seven joints, mounted on the floor\nat its base, with a two-finger parallel gripper. The gripper stays open; this work\ndoes not involve grasping. Between moves the arm returns to a standing ready pose,\nwhich keeps it mostly out of the camera's view while you decide what to do. The arm\nholds still while you think.\n\nAbout the camera: it is fixed in front of the robot and above the floor, looking down\nat the scene at an angle, not straight down. Because of this angle, a point higher\nabove the floor appears higher in the image than a point directly beneath it on the\nfloor. For example, a gripper hovering about 10 cm directly above an object on the\nfloor appears somewhat above that object in the image, in about the same column.\n\nAbout the scene: objects rest on a flat floor. The camera does not move.\n\nAbout points: give image points as [y, x], y first, each normalized to 0-1000, where\n[0, 0] is the top-left corner of the image and [1000, 1000] is the bottom-right.\n\nHow to work:\n- Act only by calling tools. Call exactly one tool per turn.\n- After each hover_above_point call you receive its result and a new camera image,\n  taken after the arm stopped moving. Use that image to judge what happened.\n- You may call hover_above_point up to 3 times in a task.\n- When you judge the task finished, or that it cannot be done, call task_complete.",
+    "tool_declarations": [
+      {
+        "description": "Move the gripper to hover directly above a point you choose in the latest image.\n\nPoint at the center of the top face of the object you want to hover above. The\ntool treats your point as lying on a horizontal plane 5 cm above the floor (the\ntop of an object about 5 cm tall), then moves the gripper so its fingertips hover\n10 cm above that spot, fingers pointing straight down, with the gripper at a fixed\norientation. Before each move the arm first returns to its ready pose.\n\nArgs:\n    y: Vertical image coordinate of the point, 0-1000 (0 = top of image).\n    x: Horizontal image coordinate of the point, 0-1000 (0 = left of image).\n    label: A short name for what you are pointing at. It is recorded only; it\n        does not affect the motion.\n\nReturns:\n    A dict with \"status\" and \"message\". status is one of:\n    - \"reached\": the gripper arrived where you pointed and is holding still.\n      \"reached\" means the gripper arrived where you pointed. It does not check\n      that you pointed at the right thing. Check the next image.\n    - \"out_of_reach\": the arm cannot hover above that point with its fingers\n      pointing down. The arm did not move.\n    - \"failed\": the motion did not complete. The arm may have stopped anywhere\n      along its path; check the next image.\n    message is one sentence describing the result.",
+        "name": "hover_above_point",
+        "parameters": {
+          "properties": {
+            "y": {
+              "type": "INTEGER"
+            },
+            "x": {
+              "type": "INTEGER"
+            },
+            "label": {
+              "type": "STRING"
+            }
+          },
+          "required": [
+            "y",
+            "x",
+            "label"
+          ],
+          "type": "OBJECT"
+        }
+      },
+      {
+        "description": "Report that the task is finished, or that it cannot be done. This ends the task.\n\nCall this exactly once. Base your judgment on the latest camera image, not only on\nthe status returned by hover_above_point. The arm stays where it is.\n\nArgs:\n    status: \"success\" if the task is done, \"failure\" if it cannot be done.\n    reason: One or two sentences on what you see in the latest image that\n        supports your judgment.\n\nReturns:\n    A dict {\"acknowledged\": true}.",
+        "name": "task_complete",
+        "parameters": {
+          "properties": {
+            "status": {
+              "type": "STRING"
+            },
+            "reason": {
+              "type": "STRING"
+            }
+          },
+          "required": [
+            "status",
+            "reason"
+          ],
+          "type": "OBJECT"
+        }
+      }
+    ],
+    "task_prompt": "Task: move the gripper so that it hovers directly above the red cube.",
+    "frame_note": "Camera image taken after the arm stopped moving."
+  }
+}
