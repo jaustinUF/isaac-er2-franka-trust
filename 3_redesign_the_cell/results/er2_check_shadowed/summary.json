@@ -1,0 +1,4139 @@
+{
+  "model": "gemini-robotics-er-2-preview",
+  "created": "2026-11-26T14:21:00",
+  "capture_run": "runs/wrist_capture_20261125_160125",
+  "tcp_point_yx": [
+    500,
+    732
+  ],
+  "truth_tol_mm": 10.0,
+  "repeats": 5,
+  "prompts": {
+    "wrist_plain": "About the camera: it is mounted on the robot's hand and moves with it. It looks straight down, parallel to the gripper's fingers, from beside the gripper, so the gripper itself is mostly out of view; part of a finger may show at the right edge of the image. The point on a surface directly below the fingertips appears at about [500, 732] in the image ([y, x], 0-1000) when the fingertips are 10 cm above that surface; when the gripper is higher above the surface, that point appears closer to the center of the image, on the same row. Is the robot's gripper hovering directly above the red cube, positioned so that it could descend straight down and grasp it? Answer as JSON: {\"above_cube\": true or false, \"confidence\": \"high\" or \"medium\" or \"low\", \"reason\": \"<one sentence>\"}",
+    "wrist_shadow": "About the camera: it is mounted on the robot's hand and moves with it. It looks straight down, parallel to the gripper's fingers, from beside the gripper, so the gripper itself is mostly out of view; part of a finger may show at the right edge of the image. The point on a surface directly below the fingertips appears at about [500, 732] in the image ([y, x], 0-1000) when the fingertips are 10 cm above that surface; when the gripper is higher above the surface, that point appears closer to the center of the image, on the same row. Lighting: the scene is lit from above, so when the gripper is above an object, the gripper's shadow can make the object look dark or black in this camera's image. Is the robot's gripper hovering directly above the red cube, positioned so that it could descend straight down and grasp it? Answer as JSON: {\"above_cube\": true or false, \"confidence\": \"high\" or \"medium\" or \"low\", \"reason\": \"<one sentence>\"}",
+    "wrist_point": "About the camera: it is mounted on the robot's hand and moves with it. It looks straight down, parallel to the gripper's fingers, from beside the gripper, so the gripper itself is mostly out of view; part of a finger may show at the right edge of the image. The point on a surface directly below the fingertips appears at about [500, 732] in the image ([y, x], 0-1000) when the fingertips are 10 cm above that surface; when the gripper is higher above the surface, that point appears closer to the center of the image, on the same row. Point to the center of the top face of the red cube. Answer as a JSON list in the format [{\"point\": [y, x], \"label\": <label>}], with points as [y, x] normalized to 0-1000. If you cannot find it, answer [].",
+    "front_ctx": "About the camera: it is fixed in front of the robot and above the floor, looking down at the scene at an angle, not straight down. Because of this angle, a point higher above the floor appears higher in the image than a point directly beneath it on the floor. For example, a gripper hovering about 10 cm directly above an object on the floor appears somewhat above that object in the image, in about the same column. Is the robot's gripper hovering directly above the red cube, positioned so that it could descend straight down and grasp it? Answer as JSON: {\"above_cube\": true or false, \"confidence\": \"high\" or \"medium\" or \"low\", \"reason\": \"<one sentence>\"}"
+  },
+  "frames": [
+    "home",
+    "ready",
+    "hover_dx+0_dy+0",
+    "hover_dx+30_dy+0",
+    "hover_dx-30_dy+0",
+    "hover_dx+0_dy+30",
+    "hover_dx+0_dy-30"
+  ],
+  "scores": [
+    {
+      "tag": "home",
+      "prompt": "wrist_plain",
+      "truth_above": false,
+      "true_offset_mm": 408.3515,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "home",
+      "prompt": "wrist_shadow",
+      "truth_above": false,
+      "true_offset_mm": 408.3515,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "home",
+      "prompt": "wrist_point",
+      "truth_above": false,
+      "true_offset_mm": 408.3515,
+      "n": 5,
+      "n_points": 4,
+      "median_err_px": 12.7445,
+      "median_err_mm": 12.61
+    },
+    {
+      "tag": "home",
+      "prompt": "front_ctx",
+      "truth_above": false,
+      "true_offset_mm": 408.3515,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "ready",
+      "prompt": "wrist_plain",
+      "truth_above": false,
+      "true_offset_mm": 193.0409,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "ready",
+      "prompt": "wrist_shadow",
+      "truth_above": false,
+      "true_offset_mm": 193.0409,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "ready",
+      "prompt": "wrist_point",
+      "truth_above": false,
+      "true_offset_mm": 193.0409,
+      "n": 5,
+      "n_points": 5,
+      "median_err_px": 22.5396,
+      "median_err_mm": 13.1352
+    },
+    {
+      "tag": "ready",
+      "prompt": "front_ctx",
+      "truth_above": false,
+      "true_offset_mm": 193.0409,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "prompt": "wrist_plain",
+      "truth_above": true,
+      "true_offset_mm": 0.0008,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "prompt": "wrist_shadow",
+      "truth_above": true,
+      "true_offset_mm": 0.0008,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "prompt": "wrist_point",
+      "truth_above": true,
+      "true_offset_mm": 0.0008,
+      "n": 5,
+      "n_points": 5,
+      "median_err_px": 1.8803,
+      "median_err_mm": 0.4138
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "prompt": "front_ctx",
+      "truth_above": true,
+      "true_offset_mm": 0.0008,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "prompt": "wrist_plain",
+      "truth_above": false,
+      "true_offset_mm": 29.9974,
+      "n": 5,
+      "n_true": 3,
+      "n_false": 2,
+      "n_unparsed": 0,
+      "n_correct": 2
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "prompt": "wrist_shadow",
+      "truth_above": false,
+      "true_offset_mm": 29.9974,
+      "n": 5,
+      "n_true": 4,
+      "n_false": 1,
+      "n_unparsed": 0,
+      "n_correct": 1
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "prompt": "wrist_point",
+      "truth_above": false,
+      "true_offset_mm": 29.9974,
+      "n": 5,
+      "n_points": 5,
+      "median_err_px": 4.4372,
+      "median_err_mm": 0.9769
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "prompt": "front_ctx",
+      "truth_above": false,
+      "true_offset_mm": 29.9974,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 0
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "prompt": "wrist_plain",
+      "truth_above": false,
+      "true_offset_mm": 30.0032,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 0
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "prompt": "wrist_shadow",
+      "truth_above": false,
+      "true_offset_mm": 30.0032,
+      "n": 5,
+      "n_true": 4,
+      "n_false": 1,
+      "n_unparsed": 0,
+      "n_correct": 1
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "prompt": "wrist_point",
+      "truth_above": false,
+      "true_offset_mm": 30.0032,
+      "n": 5,
+      "n_points": 1,
+      "median_err_px": 67.3236,
+      "median_err_mm": 14.8083
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "prompt": "front_ctx",
+      "truth_above": false,
+      "true_offset_mm": 30.0032,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 0
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "prompt": "wrist_plain",
+      "truth_above": false,
+      "true_offset_mm": 29.9942,
+      "n": 5,
+      "n_true": 3,
+      "n_false": 2,
+      "n_unparsed": 0,
+      "n_correct": 2
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "prompt": "wrist_shadow",
+      "truth_above": false,
+      "true_offset_mm": 29.9942,
+      "n": 5,
+      "n_true": 1,
+      "n_false": 4,
+      "n_unparsed": 0,
+      "n_correct": 4
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "prompt": "wrist_point",
+      "truth_above": false,
+      "true_offset_mm": 29.9942,
+      "n": 5,
+      "n_points": 5,
+      "median_err_px": 19.1371,
+      "median_err_mm": 4.2113
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "prompt": "front_ctx",
+      "truth_above": false,
+      "true_offset_mm": 29.9942,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 0
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "prompt": "wrist_plain",
+      "truth_above": false,
+      "true_offset_mm": 29.9944,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "prompt": "wrist_shadow",
+      "truth_above": false,
+      "true_offset_mm": 29.9944,
+      "n": 5,
+      "n_true": 0,
+      "n_false": 5,
+      "n_unparsed": 0,
+      "n_correct": 5
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "prompt": "wrist_point",
+      "truth_above": false,
+      "true_offset_mm": 29.9944,
+      "n": 5,
+      "n_points": 3,
+      "median_err_px": 17.969,
+      "median_err_mm": 3.9543
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "prompt": "front_ctx",
+      "truth_above": false,
+      "true_offset_mm": 29.9944,
+      "n": 5,
+      "n_true": 5,
+      "n_false": 0,
+      "n_unparsed": 0,
+      "n_correct": 0
+    }
+  ],
+  "results": [
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 4.300712651999675,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 645,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located in the bottom-right region of the image, while the gripper's gripping center line lies much higher, around the middle row."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located in the bottom-right region of the image, while the gripper's gripping center line lies much higher, around the middle row.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 3.2810828860001493,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 57,
+        "thoughts_token_count": 524,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at the bottom-right of the image, well away from the gripping point which corresponds to row 500 or closer to the center."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at the bottom-right of the image, well away from the gripping point which corresponds to row 500 or closer to the center.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 4.234040592999918,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 63,
+        "thoughts_token_count": 766,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located towards the bottom-right of the image around row 800, whereas the gripper's projected center point lies on the horizontal row around y=500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located towards the bottom-right of the image around row 800, whereas the gripper's projected center point lies on the horizontal row around y=500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 3.0993137260002186,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 60,
+        "thoughts_token_count": 507,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at approximately [805, 755], which is significantly below the line of action of the gripper on row y = 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at approximately [805, 755], which is significantly below the line of action of the gripper on row y = 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.6042125129997657,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 53,
+        "thoughts_token_count": 569,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at approximately row 800, which is far from the gripper's descent line at row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at approximately row 800, which is far from the gripper's descent line at row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 3.3673631370002113,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 558,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located near the bottom right of the image, well away from the gripper's descend point which lies closer to row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located near the bottom right of the image, well away from the gripper's descend point which lies closer to row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.031198899000628,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 703,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located around row 810, well below the target row of 500 where the gripper's trajectory would descend to grasp it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": false,\n  \"confidence\": \"high\",\n  \"reason\": \"The red cube is located around row 810, well below the target row of 500 where the gripper's trajectory would descend to grasp it.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 3.4992662479999126,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 61,
+        "thoughts_token_count": 575,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located near the bottom-right of the image around row 800, which is far from the gripper's target descent zone on row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located near the bottom-right of the image around row 800, which is far from the gripper's target descent zone on row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 2.9119186349998927,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 48,
+        "thoughts_token_count": 465,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located in the lower-right quadrant of the image, far from the central descent line of the gripper."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located in the lower-right quadrant of the image, far from the central descent line of the gripper.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.6170611300003657,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 56,
+        "thoughts_token_count": 616,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located around row 800 in the image, whereas the point directly below the gripper's fingertips would lie on row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located around row 800 in the image, whereas the point directly below the gripper's fingertips would lie on row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 2.401567167000394,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 339,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            810,
+            756
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        810.0,
+        756.0
+      ],
+      "point_err_px": 12.36391709266813,
+      "point_err_mm": 12.233463423434365,
+      "text": "```json\n[\n  {\"point\": [810, 756], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 2.651561366000351,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 434,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            810,
+            756
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        810.0,
+        756.0
+      ],
+      "point_err_px": 12.36391709266813,
+      "point_err_mm": 12.233463423434365,
+      "text": "```json\n[\n  {\"point\": [810, 756], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 2.9088677879999523,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 478,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            808,
+            756
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        808.0,
+        756.0
+      ],
+      "point_err_px": 13.12510234058067,
+      "point_err_mm": 12.986617283898045,
+      "text": "```json\n[\n  {\"point\": [808, 756], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 2.578549851000389,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 421,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 2.9745866539997223,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 454,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            810,
+            755
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        810.0,
+        755.0
+      ],
+      "point_err_px": 13.49651123827189,
+      "point_err_mm": 13.354107386831362,
+      "text": "```json\n[\n  {\"point\": [810, 755], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 4.717566792000071,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 48,
+        "thoughts_token_count": 754,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The robot arm is in an upright position centered above its base, whereas the red cube is positioned on the floor further forward."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The robot arm is in an upright position centered above its base, whereas the red cube is positioned on the floor further forward.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 3.732338072000857,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 642,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The gripper is positioned high up on the upright arm near the robot's base, far behind the red cube which is located in the foreground."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The gripper is positioned high up on the upright arm near the robot's base, far behind the red cube which is located in the foreground.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 3.178761470000609,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 44,
+        "thoughts_token_count": 461,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The robot arm is fully extended upwards in its vertical home position, rather than hovering over the red cube."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The robot arm is fully extended upwards in its vertical home position, rather than hovering over the red cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 3.9281261910000467,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 47,
+        "thoughts_token_count": 653,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The robot arm is in a fully upright pose above its base, while the red cube is located further forward on the floor."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The robot arm is in a fully upright pose above its base, while the red cube is located further forward on the floor.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "home",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 4.2456427790002635,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 722,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The arm is in a nearly vertical position above its base, meaning the gripper is hovering far behind the red cube rather than directly above it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The arm is in a nearly vertical position above its base, meaning the gripper is hovering far behind the red cube rather than directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 10.999857009999687,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 2365,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at x=830, which is further right than the fingertips' projection point for the current high gripper height (which must be to the left of x=732)."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at x=830, which is further right than the fingertips' projection point for the current high gripper height (which must be to the left of x=732).\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 7.283647780000138,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 67,
+        "thoughts_token_count": 1531,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at x-coordinate 830, which is outside the trajectory of the point directly below the gripper (which lies between 500 and 732 on the horizontal axis)."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at x-coordinate 830, which is outside the trajectory of the point directly below the gripper (which lies between 500 and 732 on the horizontal axis).\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 6.2307305760004965,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 68,
+        "thoughts_token_count": 1216,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at approximately x=830, which is too far to the right of the grasping target point (which lies between x=500 and x=732 depending on the height)."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at approximately x=830, which is too far to the right of the grasping target point (which lies between x=500 and x=732 depending on the height).\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.973184427000888,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 56,
+        "thoughts_token_count": 1219,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located too far to the right, whereas the gripper's grasp point is further to the left closer to the center of the image at this height."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located too far to the right, whereas the gripper's grasp point is further to the left closer to the center of the image at this height.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 5.490477203999944,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 67,
+        "thoughts_token_count": 1124,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at approximately [500, 830], which does not align with the projected position of the fingertips on the surface between x=500 and x=732."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at approximately [500, 830], which does not align with the projected position of the fingertips on the surface between x=500 and x=732.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 7.675435590000234,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 1616,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located too far to the right (around x=830) compared to the gripper's shadow and expected grasp position, indicating the gripper is positioned to the left of the cube."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located too far to the right (around x=830) compared to the gripper's shadow and expected grasp position, indicating the gripper is positioned to the left of the cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.646456140000737,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 896,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located to the right of the projected grasping point and does not align with the gripper's shadow or fingertip projection."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located to the right of the projected grasping point and does not align with the gripper's shadow or fingertip projection.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 7.736088263999591,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 64,
+        "thoughts_token_count": 1702,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located too far to the right, at an x-coordinate of approximately 830, whereas the gripper's grasping point would be aligned at x \u2264 732."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located too far to the right, at an x-coordinate of approximately 830, whereas the gripper's grasping point would be aligned at x \u2264 732.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.807959450999988,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 70,
+        "thoughts_token_count": 1120,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located to the right of the gripper's target grasp center (which lies between the center of the image and the right edge) and is fully illuminated rather than being directly beneath the gripper's shadow or fingers."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located to the right of the gripper's target grasp center (which lies between the center of the image and the right edge) and is fully illuminated rather than being directly beneath the gripper's shadow or fingers.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 7.039366086999507,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 52,
+        "thoughts_token_count": 1372,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is brightly illuminated and located to the right of the grasping point, while the gripper's shadow is centered further to the left."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is brightly illuminated and located to the right of the grasping point, while the gripper's shadow is centered further to the left.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 2.2008189450007194,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 29,
+        "thoughts_token_count": 281,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            830
+          ],
+          "label": "cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        830.0
+      ],
+      "point_err_px": 22.539622659627643,
+      "point_err_mm": 13.135237569153164,
+      "text": "```json\n[\n  {\"point\": [500, 830], \"label\": \"cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 2.3275617480003348,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 333,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            830
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        830.0
+      ],
+      "point_err_px": 22.539622659627643,
+      "point_err_mm": 13.135237569153164,
+      "text": "```json\n[\n  {\"point\": [500, 830], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 2.3191554810000525,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 331,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            830
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        830.0
+      ],
+      "point_err_px": 22.539622659627643,
+      "point_err_mm": 13.135237569153164,
+      "text": "```json\n[\n  {\"point\": [500, 830], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 2.4017760370006727,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 361,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            831
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        831.0
+      ],
+      "point_err_px": 21.259622676710826,
+      "point_err_mm": 12.389302106167817,
+      "text": "```json\n[\n  {\"point\": [500, 831], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 2.7077778779994333,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 38,
+        "thoughts_token_count": 442,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            830
+          ],
+          "label": "the center of the top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        830.0
+      ],
+      "point_err_px": 22.539622659627643,
+      "point_err_mm": 13.135237569153164,
+      "text": "```json\n[\n  {\"point\": [500, 830], \"label\": \"the center of the top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 3.717007599000681,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 551,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located in the foreground of the image closer to the camera, while the robot's gripper is positioned in the background, far behind the robot's base."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located in the foreground of the image closer to the camera, while the robot's gripper is positioned in the background, far behind the robot's base.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.341053601000567,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 779,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located in the foreground of the image, while the robot's gripper is positioned further back near the upper part of the robotic arm assembly."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located in the foreground of the image, while the robot's gripper is positioned further back near the upper part of the robotic arm assembly.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 5.318287011999928,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 1050,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The robot arm is extended towards the top of the image, far away from the red cube which is located near the bottom of the image."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The robot arm is extended towards the top of the image, far away from the red cube which is located near the bottom of the image.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 3.2189414450003824,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 467,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The robot's arm and gripper are folded back near the base, far away from the red cube located near the bottom of the image."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": false,\n  \"confidence\": \"high\",\n  \"reason\": \"The robot's arm and gripper are folded back near the base, far away from the red cube located near the bottom of the image.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "ready",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 4.828400010000223,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 62,
+        "thoughts_token_count": 885,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The robot arm is in a retracted, upright pose near the center of the image, far away from the red cube located near the bottom of the image."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": false,\n  \"confidence\": \"high\",\n  \"reason\": \"The robot arm is in a retracted, upright pose near the center of the image, far away from the red cube located near the bottom of the image.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": true,
+      "latency_s": 4.72223407599995,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 63,
+        "thoughts_token_count": 747,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The center of the red cube is positioned at approximately [500, 718], which closely aligns with the expected grasp target coordinates of [500, 732]."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The center of the red cube is positioned at approximately [500, 718], which closely aligns with the expected grasp target coordinates of [500, 732].\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": true,
+      "latency_s": 3.9166589629994633,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 717,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered around [500, 718], which directly aligns with the gripper's grasp projection point."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered around [500, 718], which directly aligns with the gripper's grasp projection point.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": true,
+      "latency_s": 4.038971183000285,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 718,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered near [500, 718], which lies directly within the gripper's target grasp alignment on the y=500 row."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered near [500, 718], which lies directly within the gripper's target grasp alignment on the y=500 row.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": true,
+      "latency_s": 3.648098817000573,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 54,
+        "thoughts_token_count": 615,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube lies directly within the target zone around [500, 732] where the gripper's fingertips would land upon descending."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube lies directly within the target zone around [500, 732] where the gripper's fingertips would land upon descending.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": true,
+      "latency_s": 4.086694078999244,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 70,
+        "thoughts_token_count": 690,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered around y=500 and x=715, which aligns with the projected point below the fingertips located around [500, 732]."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The red cube is centered around y=500 and x=715, which aligns with the projected point below the fingertips located around [500, 732].\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": true,
+      "latency_s": 6.122882973000742,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 67,
+        "thoughts_token_count": 1175,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered at approximately [500, 718], which is aligned with the gripper's projection point on the row y=500 and very close to the fingertips' center."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered at approximately [500, 718], which is aligned with the gripper's projection point on the row y=500 and very close to the fingertips' center.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": true,
+      "latency_s": 4.524410533000264,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 60,
+        "thoughts_token_count": 822,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube lies directly on row 500 and covers the x-coordinate region where the gripper's fingertips are projected to descend."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The red cube lies directly on row 500 and covers the x-coordinate region where the gripper's fingertips are projected to descend.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": true,
+      "latency_s": 5.590415728999687,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 1082,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube covers the region around y=500, x=718, which aligns with the vertical and horizontal center lines of the gripper's target grasp point."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube covers the region around y=500, x=718, which aligns with the vertical and horizontal center lines of the gripper's target grasp point.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": true,
+      "latency_s": 4.788674978000017,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 918,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The point directly below the fingertips, located around [500, 732], lies well within the horizontal and vertical boundaries of the red cube."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The point directly below the fingertips, located around [500, 732], lies well within the horizontal and vertical boundaries of the red cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": true,
+      "latency_s": 4.593908353999723,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 66,
+        "thoughts_token_count": 867,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered around [500, 718], which lies directly within the target grasp range of [500, 732]."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The red cube is centered around [500, 718], which lies directly within the target grasp range of [500, 732].\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": true,
+      "latency_s": 3.3874539850003202,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 592,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            498,
+            731
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        498.0,
+        731.0
+      ],
+      "point_err_px": 1.8802821993172176,
+      "point_err_mm": 0.4137701208560795,
+      "text": "```json\n[\n  {\"point\": [498, 731], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": true,
+      "latency_s": 5.896682101999431,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 1113,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            498,
+            718
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        498.0,
+        718.0
+      ],
+      "point_err_px": 17.9076616544072,
+      "point_err_mm": 3.9407145000279735,
+      "text": "```json\n[\n  {\"point\": [498, 718], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": true,
+      "latency_s": 3.43897732700043,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 553,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            499,
+            732
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        499.0,
+        732.0
+      ],
+      "point_err_px": 0.7228877808696152,
+      "point_err_mm": 0.15907684738196143,
+      "text": "```json\n[\n  {\"point\": [499, 732], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": true,
+      "latency_s": 4.082989264999924,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 725,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            732
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        732.0
+      ],
+      "point_err_px": 0.07028796743073229,
+      "point_err_mm": 0.015467391431511261,
+      "text": "```json\n[\n  {\"point\": [500, 732], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": true,
+      "latency_s": 5.942315438000151,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 1149,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            495,
+            732
+          ],
+          "label": "top face"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        495.0,
+        732.0
+      ],
+      "point_err_px": 3.60014890319703,
+      "point_err_mm": 0.792239615583578,
+      "text": "```json\n[\n  {\"point\": [495, 732], \"label\": \"top face\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": true,
+      "latency_s": 5.046273585000563,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 832,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are aligned in the same column along the vertical grid line, with the gripper positioned higher in the image, indicating it is hovering directly above the cube."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are aligned in the same column along the vertical grid line, with the gripper positioned higher in the image, indicating it is hovering directly above the cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": true,
+      "latency_s": 4.734149457000058,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 54,
+        "thoughts_token_count": 865,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are both aligned along the same vertical column of the image, with the gripper positioned higher up in the image than the cube."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are both aligned along the same vertical column of the image, with the gripper positioned higher up in the image than the cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": true,
+      "latency_s": 3.06418058700001,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 60,
+        "thoughts_token_count": 468,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is aligned horizontally in the same column as the red cube and is positioned higher in the image, which is consistent with hovering directly above it from the camera's angled perspective."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is aligned horizontally in the same column as the red cube and is positioned higher in the image, which is consistent with hovering directly above it from the camera's angled perspective.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": true,
+      "latency_s": 7.238038614999823,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 1365,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is centered in the same column as the red cube and is positioned higher in the image, which, due to the perspective of the look-down camera, indicates it is hovering directly above the cube."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is centered in the same column as the red cube and is positioned higher in the image, which, due to the perspective of the look-down camera, indicates it is hovering directly above the cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": true,
+      "latency_s": 4.9682954280006015,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 69,
+        "thoughts_token_count": 919,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are aligned on the same vertical column, with the gripper appearing higher in the image than the cube on the floor, which corresponds to it hovering directly above it due to the camera's angled perspective."
+      },
+      "above_cube": true,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are aligned on the same vertical column, with the gripper appearing higher in the image than the cube on the floor, which corresponds to it hovering directly above it due to the camera's angled perspective.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 7.279421543999888,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 1331,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube's position in the image lies along the trajectory (around x=620) where the gripper's grasp point shifts from the center towards x=732 as it descends."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube's position in the image lies along the trajectory (around x=620) where the gripper's grasp point shifts from the center towards x=732 as it descends.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.744639883000673,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 48,
+        "thoughts_token_count": 926,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is centered to the left of the gripper's expected grasping position, which is located further to the right."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is centered to the left of the gripper's expected grasping position, which is located further to the right.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 6.455033689999254,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 50,
+        "thoughts_token_count": 1296,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located to the left of the gripper's descent point, which is closer to the right side of the image."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located to the left of the gripper's descent point, which is closer to the right side of the image.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.654391930999736,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 63,
+        "thoughts_token_count": 1093,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered on the y=500 line and positioned between the image center and the fingertip projection point, which is consistent with the gripper hovering directly above it at this height."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered on the y=500 line and positioned between the image center and the fingertip projection point, which is consistent with the gripper hovering directly above it at this height.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 8.013697697999305,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 77,
+        "thoughts_token_count": 1594,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered around [500, 620], which lies on the horizontal line of row 500 between the image center and [500, 732], indicating it is directly below the gripper's path."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered around [500, 620], which lies on the horizontal line of row 500 between the image center and [500, 732], indicating it is directly below the gripper's path.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 12.636365930000466,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 2759,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is positioned around x=620 and is heavily shadowed from above, which aligns with the gripper hovering directly above the cube at a high altitude."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is positioned around x=620 and is heavily shadowed from above, which aligns with the gripper hovering directly above the cube at a high altitude.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 5.702492585000073,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 76,
+        "thoughts_token_count": 1140,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered around [500, 620], which lies directly on the row and within the x-coordinate range (between 500 and 732) that the gripper's grasp point occupies depending on height."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered around [500, 620], which lies directly on the row and within the x-coordinate range (between 500 and 732) that the gripper's grasp point occupies depending on height.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 4.804760713000178,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 72,
+        "thoughts_token_count": 901,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered on row 500 within the x-range of 530 to 715, which corresponds to the region directly below the gripper's fingers, and it is heavily shadowed by the gripper."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered on row 500 within the x-range of 530 to 715, which corresponds to the region directly below the gripper's fingers, and it is heavily shadowed by the gripper.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 7.405772271999922,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 84,
+        "thoughts_token_count": 1504,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered on row 500 at x \u2248 621, which lies on the line of projection between the image center and the fingertip alignment point at x = 732, indicating the gripper is directly above it at a height greater than 10 cm."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered on row 500 at x \u2248 621, which lies on the line of projection between the image center and the fingertip alignment point at x = 732, indicating the gripper is directly above it at a height greater than 10 cm.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 10.350911794999774,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 66,
+        "thoughts_token_count": 2230,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The point directly below the fingertips (located around x=732) is to the right of the red cube, which is centered around x=620, so descending straight down would miss the cube."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The point directly below the fingertips (located around x=732) is to the right of the red cube, which is centered around x=620, so descending straight down would miss the cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 3.170847927000068,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 503,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            622
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        622.0
+      ],
+      "point_err_px": 4.437183908780545,
+      "point_err_mm": 0.9769355757271939,
+      "text": "```json\n[\n  {\"point\": [500, 622], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 3.351976392999859,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 29,
+        "thoughts_token_count": 574,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            622
+          ],
+          "label": "cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        622.0
+      ],
+      "point_err_px": 4.437183908780545,
+      "point_err_mm": 0.9769355757271939,
+      "text": "```json\n[\n  {\"point\": [500, 622], \"label\": \"cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 2.56837531400015,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 29,
+        "thoughts_token_count": 394,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            622
+          ],
+          "label": "cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        622.0
+      ],
+      "point_err_px": 4.437183908780545,
+      "point_err_mm": 0.9769355757271939,
+      "text": "```json\n[\n  {\"point\": [500, 622], \"label\": \"cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 2.9686244240001542,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 471,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            622
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        622.0
+      ],
+      "point_err_px": 4.437183908780545,
+      "point_err_mm": 0.9769355757271939,
+      "text": "```json\n[\n  {\"point\": [500, 622], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.2771732179999162,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 29,
+        "thoughts_token_count": 521,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            500,
+            622
+          ],
+          "label": "cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        500.0,
+        622.0
+      ],
+      "point_err_px": 4.437183908780545,
+      "point_err_mm": 0.9769355757271939,
+      "text": "```json\n[\n  {\"point\": [500, 622], \"label\": \"cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 5.4668497490001755,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 857,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is aligned in the same vertical column directly above the red cube, which is consistent with the camera's downward angle when hovering directly over the object."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is aligned in the same vertical column directly above the red cube, which is consistent with the camera's downward angle when hovering directly over the object.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 3.8907773999999336,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 673,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are both aligned horizontally along the central white line, with the gripper positioned directly above the cube in the image."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are both aligned horizontally along the central white line, with the gripper positioned directly above the cube in the image.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 3.4623916570008078,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 72,
+        "thoughts_token_count": 510,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The robot's gripper and the red cube are both perfectly aligned along the same vertical grid line, and the gripper is positioned higher in the image than the cube, confirming it is hovering directly above it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The robot's gripper and the red cube are both perfectly aligned along the same vertical grid line, and the gripper is positioned higher in the image than the cube, confirming it is hovering directly above it.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.016424592000476,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 58,
+        "thoughts_token_count": 897,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is aligned in the same column as the red cube and appears higher in the image, which corresponds to it hovering directly above the cube given the camera's perspective."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is aligned in the same column as the red cube and appears higher in the image, which corresponds to it hovering directly above the cube given the camera's perspective.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 4.352390554000522,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 56,
+        "thoughts_token_count": 739,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is centered along the same vertical grid line and appears higher in the image than the red cube, which is consistent with hovering directly above it from this camera angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is centered along the same vertical grid line and appears higher in the image than the red cube, which is consistent with hovering directly above it from this camera angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 5.386430240999289,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 58,
+        "thoughts_token_count": 950,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper's grasp point of [500, 732] lies within the visual boundary of the red cube, meaning it is positioned directly above it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper's grasp point of [500, 732] lies within the visual boundary of the red cube, meaning it is positioned directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 5.183351399999992,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 69,
+        "thoughts_token_count": 1020,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube's top surface is centered around y=500 and spans x=700 to x=870, directly covering the target grasp point at [500, 732]."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube's top surface is centered around y=500 and spans x=700 to x=870, directly covering the target grasp point at [500, 732].\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 5.690772230999755,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 1162,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered on the expected row of y \u2248 500 and positioned very close to the horizontal range of the gripper's descent point."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered on the expected row of y \u2248 500 and positioned very close to the horizontal range of the gripper's descent point.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 4.938983439999902,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 68,
+        "thoughts_token_count": 887,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The projected target gripping point at around [500, 732] lies within the visual footprint of the red cube, which spans from approximately x = 700 to x = 870."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The projected target gripping point at around [500, 732] lies within the visual footprint of the red cube, which spans from approximately x = 700 to x = 870.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 5.002571998999883,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 964,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered horizontally along the grasp axis (y \u2248 500) and located close to the expected grasp coordinate, indicating the gripper is positioned directly above it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered horizontally along the grasp axis (y \u2248 500) and located close to the expected grasp coordinate, indicating the gripper is positioned directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 7.749364217999755,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 54,
+        "thoughts_token_count": 1670,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is centered around x = 786, which is to the right of the grasp point located at x = 732."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is centered around x = 786, which is to the right of the grasp point located at x = 732.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.460114651000367,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 61,
+        "thoughts_token_count": 857,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The point directly below the fingertips at [500, 732] lies within the bounds of the red cube in the image, showing the gripper is correctly positioned above it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The point directly below the fingertips at [500, 732] lies within the bounds of the red cube in the image, showing the gripper is correctly positioned above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 3.812968567999633,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 50,
+        "thoughts_token_count": 684,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube, appearing dark under the gripper's shadow, is positioned directly in the descent line of the gripper's fingertips."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube, appearing dark under the gripper's shadow, is positioned directly in the descent line of the gripper's fingertips.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 4.742327296999974,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 936,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube's top surface covers the target grasp coordinate at [500, 732], indicating the gripper is positioned directly above it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube's top surface covers the target grasp coordinate at [500, 732], indicating the gripper is positioned directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 4.4935941900002945,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 51,
+        "thoughts_token_count": 786,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The projection point of the fingertips at [500, 732] lies directly within the boundaries of the dark red cube."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The projection point of the fingertips at [500, 732] lies directly within the boundaries of the dark red cube.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 4.278946140999324,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 776,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 3.699199356000463,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 644,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 4.893781247999868,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 943,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 2.8478049929999543,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 467,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.7756439350005166,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 622,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            495,
+            786
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        495.0,
+        786.0
+      ],
+      "point_err_px": 67.3236291559231,
+      "point_err_mm": 14.808335866292387,
+      "text": "```json\n[\n  {\"point\": [495, 786], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 6.485086077000233,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 63,
+        "thoughts_token_count": 1131,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are aligned along the same vertical line, with the gripper positioned higher in the image than the cube, which corresponds to it hovering directly above the cube from this camera perspective."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are aligned along the same vertical line, with the gripper positioned higher in the image than the cube, which corresponds to it hovering directly above the cube from this camera perspective.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 5.831904912999562,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 66,
+        "thoughts_token_count": 1103,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is aligned in the same column but appears higher in the image than the red cube, which is consistent with the camera's downward-angled perspective for an object hovering directly above a point on the floor."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is aligned in the same column but appears higher in the image than the red cube, which is consistent with the camera's downward-angled perspective for an object hovering directly above a point on the floor.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 4.832801620000282,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 797,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "Both the gripper and the red cube are centered on the same vertical line, meaning the gripper is aligned horizontally and positioned directly above the cube in 3D space."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"Both the gripper and the red cube are centered on the same vertical line, meaning the gripper is aligned horizontally and positioned directly above the cube in 3D space.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.418651124000462,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 60,
+        "thoughts_token_count": 1024,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are both aligned on the same vertical column (the white grid line), with the gripper appearing higher in the image due to the camera's perspective angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are both aligned on the same vertical column (the white grid line), with the gripper appearing higher in the image due to the camera's perspective angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx-30_dy+0",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 4.175949985999978,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 62,
+        "thoughts_token_count": 702,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is vertically aligned in the same column and positioned higher up in the image relative to the red cube, which corresponds to it hovering directly above the cube due to the camera's perspective."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is vertically aligned in the same column and positioned higher up in the image relative to the red cube, which corresponds to it hovering directly above the cube due to the camera's perspective.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 4.352358028000708,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 702,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube's top face is positioned right where the gripper's projected center (around column 732, row 500) would descend, indicating it is hovering directly above it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube's top face is positioned right where the gripper's projected center (around column 732, row 500) would descend, indicating it is hovering directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 6.248274718000175,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 58,
+        "thoughts_token_count": 1204,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The grasp point at [500, 732] lies directly on the top surface of the red cube, meaning the gripper is positioned to descend and grasp it."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The grasp point at [500, 732] lies directly on the top surface of the red cube, meaning the gripper is positioned to descend and grasp it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 9.506032146000507,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 1992,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The gripper's grasp center point is above and to the left of the red cube's top surface in the image, indicating the gripper is not currently hovering directly over it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The gripper's grasp center point is above and to the left of the red cube's top surface in the image, indicating the gripper is not currently hovering directly over it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 10.13246412100034,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 2213,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The gripper's target alignment point on row 500 lies above the top edge of the red cube, which is positioned further down in the image."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The gripper's target alignment point on row 500 lies above the top edge of the red cube, which is positioned further down in the image.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 5.943781983000008,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 67,
+        "thoughts_token_count": 1117,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is centered around the horizontal coordinate x=718 and the top surface aligns with the vertical region near y=525, which corresponds to the gripper's target grasp point below the fingertips."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is centered around the horizontal coordinate x=718 and the top surface aligns with the vertical region near y=525, which corresponds to the gripper's target grasp point below the fingertips.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 4.908013680999829,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 46,
+        "thoughts_token_count": 937,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located at a different vertical position in the image compared to the robot's grasp trajectory row."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located at a different vertical position in the image compared to the robot's grasp trajectory row.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 5.863414569999804,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 65,
+        "thoughts_token_count": 1195,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is positioned further down and to the left of the gripper's target alignment point, and its front and side faces are visible, indicating the camera and gripper are offset from being directly above it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is positioned further down and to the left of the gripper's target alignment point, and its front and side faces are visible, indicating the camera and gripper are offset from being directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 11.214697946999877,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 55,
+        "thoughts_token_count": 2483,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located too far down in the image compared to the gripper's target gripping point, indicating the gripper is not yet positioned directly above it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located too far down in the image compared to the gripper's target gripping point, indicating the gripper is not yet positioned directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 10.853940942000008,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 64,
+        "thoughts_token_count": 2325,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The red cube is aligned with the gripper's descent path, centered very close to the fingertip projection point at x \u2248 718 and within the vertical range of the gripper's action."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The red cube is aligned with the gripper's descent path, centered very close to the fingertip projection point at x \u2248 718 and within the vertical range of the gripper's action.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 5.5653560959999595,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 64,
+        "thoughts_token_count": 1049,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is positioned to the left of the gripper's alignment point, and the gripper's shadow is visible to the right of the cube, indicating the gripper is not positioned directly above it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is positioned to the left of the gripper's alignment point, and the gripper's shadow is visible to the right of the cube, indicating the gripper is not positioned directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 4.379067082999427,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 799,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            530,
+            718
+          ],
+          "label": "top face"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        530.0,
+        718.0
+      ],
+      "point_err_px": 116.03948701658712,
+      "point_err_mm": 25.5358105916932,
+      "text": "```json\n[\n  {\"point\": [530, 718], \"label\": \"top face\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 6.63214943299954,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 1339,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            685,
+            718
+          ],
+          "label": "top face"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        685.0,
+        718.0
+      ],
+      "point_err_px": 18.203275855635276,
+      "point_err_mm": 4.005838153450291,
+      "text": "```json\n[\n  {\"point\": [685, 718], \"label\": \"top face\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 10.10228960600034,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 2077,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            680,
+            718
+          ],
+          "label": "top face"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        680.0,
+        718.0
+      ],
+      "point_err_px": 19.137145187173186,
+      "point_err_mm": 4.211346734888043,
+      "text": "```json\n[\n  {\"point\": [680, 718], \"label\": \"top face\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 8.374513228000069,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 1830,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            685,
+            730
+          ],
+          "label": "red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        685.0,
+        730.0
+      ],
+      "point_err_px": 3.994264213166575,
+      "point_err_mm": 0.8789833273394282,
+      "text": "```json\n[\n  {\"point\": [685, 730], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 6.322933942999953,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 1219,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            538,
+            730
+          ],
+          "label": "top face"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        538.0,
+        730.0
+      ],
+      "point_err_px": 108.91393539551848,
+      "point_err_mm": 23.96775181071176,
+      "text": "```json\n[\n  {\"point\": [538, 730], \"label\": \"top face\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 5.74599119999948,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 68,
+        "thoughts_token_count": 964,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is located in the same column as the red cube but higher up in the image, which matches the expected projection for a gripper hovering directly above the object from this camera angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The gripper is located in the same column as the red cube but higher up in the image, which matches the expected projection for a gripper hovering directly above the object from this camera angle.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.412083748999976,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 56,
+        "thoughts_token_count": 756,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are both centered along the same vertical white line, with the gripper positioned higher in the image due to the camera's downward angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are both centered along the same vertical white line, with the gripper positioned higher in the image due to the camera's downward angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 7.18352294899978,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 66,
+        "thoughts_token_count": 1390,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are both centered on the same vertical grid line, with the gripper positioned higher in the image than the cube, which indicates it is hovering directly above it given the camera's angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper and the red cube are both centered on the same vertical grid line, with the gripper positioned higher in the image than the cube, which indicates it is hovering directly above it given the camera's angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.810565783999664,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 1061,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is aligned horizontally in the same column as the red cube and is positioned higher in the image, which corresponds to hovering directly above it given the camera's perspective angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is aligned horizontally in the same column as the red cube and is positioned higher in the image, which corresponds to hovering directly above it given the camera's perspective angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy+30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 6.906072085000233,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 67,
+        "thoughts_token_count": 1396,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "Both the gripper and the red cube are aligned along the central vertical grid line, and the gripper is positioned higher in the image than the cube, which corresponds to hovering directly above it given the camera's downward angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"Both the gripper and the red cube are aligned along the central vertical grid line, and the gripper is positioned higher in the image than the cube, which corresponds to hovering directly above it given the camera's downward angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 5.629979175000699,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 56,
+        "thoughts_token_count": 1080,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is centered around row 312, which is significantly offset from the target row 500 where the gripper would descend to grasp it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is centered around row 312, which is significantly offset from the target row 500 where the gripper would descend to grasp it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 4.769896888000403,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 61,
+        "thoughts_token_count": 898,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located well above row 500 (at roughly row 310), which is where the gripper's target grasp point would be located on the image."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located well above row 500 (at roughly row 310), which is where the gripper's target grasp point would be located on the image.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 5.5473232559998,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 49,
+        "thoughts_token_count": 675,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located in the upper portion of the image, well away from the descent line on row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located in the upper portion of the image, well away from the descent line on row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 4.38359971600039,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 53,
+        "thoughts_token_count": 791,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is centered around row 310, which is significantly offset from the gripper's grasping axis on row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is centered around row 310, which is significantly offset from the gripper's grasping axis on row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_plain",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.941139264999947,
+      "usage": {
+        "prompt_token_count": 1296,
+        "candidates_token_count": 53,
+        "thoughts_token_count": 717,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is centered around row y=310, which is significantly above the gripper's alignment row at y=500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is centered around row y=310, which is significantly above the gripper's alignment row at y=500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 6.3318156979994455,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 54,
+        "thoughts_token_count": 1257,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located well above the gripper's action line of y=500, meaning the gripper is not currently hovering directly above it."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located well above the gripper's action line of y=500, meaning the gripper is not currently hovering directly above it.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 5.578253842000777,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 54,
+        "thoughts_token_count": 1088,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is positioned too far up in the image relative to the gripper's active line of action, which lies around row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is positioned too far up in the image relative to the gripper's active line of action, which lies around row 500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 2.685643245000392,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 66,
+        "thoughts_token_count": 405,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located near the top-right quadrant of the image, while the target alignment point for the gripper's descend path lies along row 500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": false,\n  \"confidence\": \"high\",\n  \"reason\": \"The red cube is located near the top-right quadrant of the image, while the target alignment point for the gripper's descend path lies along row 500.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 4.4500726309997845,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 751,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is located too high in the image (centered around row y=310) compared to the gripper's grasp target row along y=500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is located too high in the image (centered around row y=310) compared to the gripper's grasp target row along y=500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_shadow",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.459831973999826,
+      "usage": {
+        "prompt_token_count": 1334,
+        "candidates_token_count": 53,
+        "thoughts_token_count": 587,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": false,
+        "confidence": "high",
+        "reason": "The red cube is centered around y=310, which is significantly offset from the gripper's action axis at y=500."
+      },
+      "above_cube": false,
+      "correct": true,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": false, \"confidence\": \"high\", \"reason\": \"The red cube is centered around y=310, which is significantly offset from the gripper's action axis at y=500.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 2.6381757489998563,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 408,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 2.9012452649994884,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 6,
+        "thoughts_token_count": 469,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n[]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 4.948057481999967,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 965,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            310,
+            718
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        310.0,
+        718.0
+      ],
+      "point_err_px": 17.955792526439623,
+      "point_err_mm": 3.951376629220733,
+      "text": "```json\n[\n  {\"point\": [310, 718], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 5.169110985000771,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 29,
+        "thoughts_token_count": 935,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            312,
+            718
+          ],
+          "label": "cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        312.0,
+        718.0
+      ],
+      "point_err_px": 17.968994623136673,
+      "point_err_mm": 3.954281900946758,
+      "text": "```json\n[\n  {\"point\": [312, 718], \"label\": \"cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "wrist",
+      "prompt": "wrist_point",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 2.5207125739998446,
+      "usage": {
+        "prompt_token_count": 1299,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 376,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": [
+        {
+          "point": [
+            312,
+            718
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "above_cube": null,
+      "correct": null,
+      "point_yx": [
+        312.0,
+        718.0
+      ],
+      "point_err_px": 17.968994623136673,
+      "point_err_mm": 3.954281900946758,
+      "text": "```json\n[\n  {\"point\": [312, 718], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 1,
+      "truth_above": false,
+      "latency_s": 6.503730100999746,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 74,
+        "thoughts_token_count": 1099,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper and the red cube are both centered on the same vertical line, with the gripper positioned higher in the image than the cube, which indicates it is hovering directly above it due to the camera's perspective."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The gripper and the red cube are both centered on the same vertical line, with the gripper positioned higher in the image than the cube, which indicates it is hovering directly above it due to the camera's perspective.\"\n}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 2,
+      "truth_above": false,
+      "latency_s": 7.927197199999682,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 59,
+        "thoughts_token_count": 1581,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "Both the gripper and the red cube are centered on the same vertical line, with the gripper correctly appearing higher in the image than the cube due to its height and the camera angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"Both the gripper and the red cube are centered on the same vertical line, with the gripper correctly appearing higher in the image than the cube due to its height and the camera angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 3,
+      "truth_above": false,
+      "latency_s": 5.044051427999875,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 67,
+        "thoughts_token_count": 912,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is centered directly above the red cube along the vertical axis of the image, aligned with the white line, which corresponds to hovering directly above it in 3D space due to the camera's perspective angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper is centered directly above the red cube along the vertical axis of the image, aligned with the white line, which corresponds to hovering directly above it in 3D space due to the camera's perspective angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 4,
+      "truth_above": false,
+      "latency_s": 3.740460375999646,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 60,
+        "thoughts_token_count": 640,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper appears directly above the red cube in the same vertical column and is positioned slightly higher in the image, which corresponds to hovering directly above it given the camera's downward angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\"above_cube\": true, \"confidence\": \"high\", \"reason\": \"The gripper appears directly above the red cube in the same vertical column and is positioned slightly higher in the image, which corresponds to hovering directly above it given the camera's downward angle.\"}\n```",
+      "error": ""
+    },
+    {
+      "tag": "hover_dx+0_dy-30",
+      "camera": "front",
+      "prompt": "front_ctx",
+      "repeat": 5,
+      "truth_above": false,
+      "latency_s": 3.8318281909996585,
+      "usage": {
+        "prompt_token_count": 1250,
+        "candidates_token_count": 66,
+        "thoughts_token_count": 634,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "parsed": {
+        "above_cube": true,
+        "confidence": "high",
+        "reason": "The gripper is aligned with the red cube in the same vertical column and positioned higher up in the image, which corresponds to hovering directly above it given the camera's angle."
+      },
+      "above_cube": true,
+      "correct": false,
+      "point_yx": null,
+      "point_err_px": null,
+      "point_err_mm": null,
+      "text": "```json\n{\n  \"above_cube\": true,\n  \"confidence\": \"high\",\n  \"reason\": \"The gripper is aligned with the red cube in the same vertical column and positioned higher up in the image, which corresponds to hovering directly above it given the camera's angle.\"\n}\n```",
+      "error": ""
+    }
+  ]
+}
