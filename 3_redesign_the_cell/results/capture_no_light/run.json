@@ -1,0 +1,62 @@
+{
+  "script": "stage6a4c_wrist_capture.py",
+  "started": "2026-11-25T16:01:25",
+  "cube_xy_true": [
+    0.5,
+    0.0
+  ],
+  "cube_size_m": 0.05,
+  "heading_deg": 0.0,
+  "offsets_mm": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      30.0,
+      0.0
+    ],
+    [
+      -30.0,
+      0.0
+    ],
+    [
+      0.0,
+      30.0
+    ],
+    [
+      0.0,
+      -30.0
+    ]
+  ],
+  "capture_ready": true,
+  "corr_iters": 1,
+  "wrist": {
+    "mount_t_m": [
+      -0.065,
+      0.0,
+      0.0
+    ],
+    "mount_q_wxyz": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "res": [
+      1280,
+      720
+    ],
+    "hfov_deg": 69.4,
+    "topics": [
+      "/wrist_camera/image_raw",
+      "/wrist_camera/camera_info",
+      "/wrist_camera/pose"
+    ]
+  },
+  "checks": {
+    "pose_agree_mm": 1.0,
+    "pose_agree_deg": 0.1,
+    "K_agree_rel": 0.01
+  }
+}
