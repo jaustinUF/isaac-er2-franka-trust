@@ -1,0 +1,2 @@
+run,tag,n,n_points,n_empty,n_unparsed,n_error,y_median,y_min,y_max,x_median,x_min,x_max,err_px_median,err_px_max,err_mm_median,err_mm_max,dx_mm_median,dy_mm_median
+wrist_capture_20261127_141011,home,10,10,0,0,0,784.0000,782.0000,785.0000,500.0000,500.0000,500.0000,0.0050,1.4450,0.0197,5.7437,-0.0197,0.0000
