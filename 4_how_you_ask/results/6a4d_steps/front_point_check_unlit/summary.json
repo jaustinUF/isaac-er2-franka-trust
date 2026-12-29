@@ -1,0 +1,379 @@
+{
+  "script": "stage6a4d_front_point_check.py",
+  "model": "gemini-robotics-er-2-preview",
+  "created": "2026-12-13T14:36:35",
+  "capture_runs": [
+    "runs/wrist_capture_20261125_160125"
+  ],
+  "tags": [
+    "home"
+  ],
+  "repeats": 10,
+  "interleaved": true,
+  "calib": "/home/jaustin/work/isaac/6A3c_IK_reach/calib_dump.json",
+  "cube_xy": [
+    0.5,
+    0.0
+  ],
+  "cube_size_m": 0.05,
+  "z0": 0.05,
+  "truth_xyz": [
+    0.5,
+    0.0,
+    0.05
+  ],
+  "truth_pixel_uv": [
+    640.000000000002,
+    564.4849501152406
+  ],
+  "truth_yx_1000": [
+    784.0068751600564,
+    500.00000000000153
+  ],
+  "prompt": "Point to the center of the top face of the red cube. The answer should follow the JSON format: [{\"point\": [y, x], \"label\": <label>}, ...]. The points are in [y, x] format normalized to 0-1000. Return only objects actually present in the image. Return only the JSON.",
+  "scores": [
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "n": 10,
+      "n_points": 10,
+      "n_empty": 0,
+      "n_unparsed": 0,
+      "n_error": 0,
+      "y_median": 784.5,
+      "y_min": 783.0,
+      "y_max": 785.0,
+      "x_median": 500.0,
+      "x_min": 500.0,
+      "x_max": 500.0,
+      "err_px_median": 0.7150498847594235,
+      "err_px_max": 0.724950115240631,
+      "err_mm_median": 2.8415299685349282,
+      "err_mm_max": 2.881402780399611,
+      "dx_mm_median": 1.4109284709196146,
+      "dy_mm_median": 7.267022140089693e-14
+    }
+  ],
+  "results": [
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 1,
+      "latency_s": 2.1249354569999923,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 29,
+        "thoughts_token_count": 137,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            785,
+            500
+          ],
+          "label": "cube"
+        }
+      ],
+      "point_yx": [
+        785.0,
+        500.0
+      ],
+      "err_px": 0.7150498847594235,
+      "err_mm": 2.8415299685349282,
+      "dx_mm": 2.8415299685349282,
+      "dy_mm": 7.248214414896095e-14,
+      "text": "```json\n[\n  {\"point\": [785, 500], \"label\": \"cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 2,
+      "latency_s": 2.577404556000147,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 341,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            784,
+            500
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "point_yx": [
+        784.0,
+        500.0
+      ],
+      "err_px": 0.004950115240603736,
+      "err_mm": 0.019673026695699036,
+      "dx_mm": -0.019673026695699036,
+      "dy_mm": 7.285829865283292e-14,
+      "text": "```json\n[\n  {\"point\": [784, 500], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 3,
+      "latency_s": 2.0860605330001363,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 38,
+        "thoughts_token_count": 257,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            785,
+            500
+          ],
+          "label": "the center of the top face of the red cube"
+        }
+      ],
+      "point_yx": [
+        785.0,
+        500.0
+      ],
+      "err_px": 0.7150498847594235,
+      "err_mm": 2.8415299685349282,
+      "dx_mm": 2.8415299685349282,
+      "dy_mm": 7.248214414896095e-14,
+      "text": "```json\n[\n  {\"point\": [785, 500], \"label\": \"the center of the top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 4,
+      "latency_s": 2.1928311610001856,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 38,
+        "thoughts_token_count": 201,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            785,
+            500
+          ],
+          "label": "the center of the top face of the red cube"
+        }
+      ],
+      "point_yx": [
+        785.0,
+        500.0
+      ],
+      "err_px": 0.7150498847594235,
+      "err_mm": 2.8415299685349282,
+      "dx_mm": 2.8415299685349282,
+      "dy_mm": 7.248214414896095e-14,
+      "text": "```json\n[\n  {\"point\": [785, 500], \"label\": \"the center of the top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 5,
+      "latency_s": 1.9572004919998562,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 38,
+        "thoughts_token_count": 223,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            784,
+            500
+          ],
+          "label": "the center of the top face of the red cube"
+        }
+      ],
+      "point_yx": [
+        784.0,
+        500.0
+      ],
+      "err_px": 0.004950115240603736,
+      "err_mm": 0.019673026695699036,
+      "dx_mm": -0.019673026695699036,
+      "dy_mm": 7.285829865283292e-14,
+      "text": "```json\n[\n  {\"point\": [784, 500], \"label\": \"the center of the top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 6,
+      "latency_s": 1.9690663320000112,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 34,
+        "thoughts_token_count": 196,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            784,
+            500
+          ],
+          "label": "top face of the red cube"
+        }
+      ],
+      "point_yx": [
+        784.0,
+        500.0
+      ],
+      "err_px": 0.004950115240603736,
+      "err_mm": 0.019673026695699036,
+      "dx_mm": -0.019673026695699036,
+      "dy_mm": 7.285829865283292e-14,
+      "text": "```json\n[\n  {\"point\": [784, 500], \"label\": \"top face of the red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 7,
+      "latency_s": 2.39464890499994,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 331,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            783,
+            500
+          ],
+          "label": "top face"
+        }
+      ],
+      "point_yx": [
+        783.0,
+        500.0
+      ],
+      "err_px": 0.724950115240631,
+      "err_mm": 2.881402780399611,
+      "dx_mm": -2.881402780399611,
+      "dy_mm": 7.323452240819454e-14,
+      "text": "```json\n[\n  {\"point\": [783, 500], \"label\": \"top face\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 8,
+      "latency_s": 1.7705835640001624,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 143,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            785,
+            500
+          ],
+          "label": "red cube"
+        }
+      ],
+      "point_yx": [
+        785.0,
+        500.0
+      ],
+      "err_px": 0.7150498847594235,
+      "err_mm": 2.8415299685349282,
+      "dx_mm": 2.8415299685349282,
+      "dy_mm": 7.248214414896095e-14,
+      "text": "```json\n[\n  {\"point\": [785, 500], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 9,
+      "latency_s": 2.574223854000138,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 30,
+        "thoughts_token_count": 366,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            784,
+            500
+          ],
+          "label": "red cube"
+        }
+      ],
+      "point_yx": [
+        784.0,
+        500.0
+      ],
+      "err_px": 0.004950115240603736,
+      "err_mm": 0.019673026695699036,
+      "dx_mm": -0.019673026695699036,
+      "dy_mm": 7.285829865283292e-14,
+      "text": "```json\n[\n  {\"point\": [784, 500], \"label\": \"red cube\"}\n]\n```",
+      "error": ""
+    },
+    {
+      "run": "wrist_capture_20261125_160125",
+      "tag": "home",
+      "repeat": 10,
+      "latency_s": 2.329891822999798,
+      "usage": {
+        "prompt_token_count": 1173,
+        "candidates_token_count": 38,
+        "thoughts_token_count": 293,
+        "model_version": "gemini-robotics-er-2-preview"
+      },
+      "outcome": "point",
+      "parsed": [
+        {
+          "point": [
+            785,
+            500
+          ],
+          "label": "the center of the top face of the red cube"
+        }
+      ],
+      "point_yx": [
+        785.0,
+        500.0
+      ],
+      "err_px": 0.7150498847594235,
+      "err_mm": 2.8415299685349282,
+      "dx_mm": 2.8415299685349282,
+      "dy_mm": 7.248214414896095e-14,
+      "text": "```json\n[\n  {\"point\": [785, 500], \"label\": \"the center of the top face of the red cube\"}\n]\n```",
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+tag,turn,call,status,wrist_y_sent,wrist_x_sent,truth_y,truth_x,er2_point_err_px,er2_point_err_mm,offset_dx_mm,offset_dy_mm,offset_mm,sent_offset_mm,true_offset_before_mm,gate_ik,gate_joint,gate_sweep,dq_max_rad,dq_max_joint,peak_v_rad_s,uncorrected_mm,motion_err_mm,sent_motion_error_mm,tilt_deg,heading_err_deg,true_offset_after_mm,sim_steps,wall_s,reason
+a1,4,1,corrected,500.0000,811.0000,500.0014,838.5918,35.3175,7.7581,22.2647,8.9179e-05,22.2647,22.3000,30.0229,True,True,True,0.0716,4,0.0671,1.7199,0.0061,0.0000,0.1871,6.4036e-04,7.7594,510,9.4867,
+a2,6,2,corrected,499.0000,758.0000,500.0007,759.5031,2.0545,0.4516,7.3365,0.1583,7.3382,7.3000,7.7594,True,True,True,0.0216,4,0.0202,1.7626,0.0048,0.0000,0.1901,5.6172e-04,0.4520,510,9.5247,
+a3,8,3,within_deadband,500.0000,733.0000,500.9993,733.4449,0.9176,0.2019,0.2981,-2.4389e-04,0.2981,0.3000,0.4520,,,,,,,,,,,,,0,3.5834e-04,

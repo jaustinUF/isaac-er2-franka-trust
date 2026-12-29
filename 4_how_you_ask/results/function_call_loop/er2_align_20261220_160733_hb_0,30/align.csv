@@ -1,0 +1,5 @@
+tag,turn,call,status,wrist_y_sent,wrist_x_sent,truth_y,truth_x,er2_point_err_px,er2_point_err_mm,offset_dx_mm,offset_dy_mm,offset_mm,sent_offset_mm,true_offset_before_mm,gate_ik,gate_joint,gate_sweep,dq_max_rad,dq_max_joint,peak_v_rad_s,uncorrected_mm,motion_err_mm,sent_motion_error_mm,tilt_deg,heading_err_deg,true_offset_after_mm,sim_steps,wall_s,reason
+a1,2,1,rejected_too_large,665.0000,609.0000,689.2335,610.3262,17.5305,3.8600,-34.6509,-26.1556,43.4143,43.4000,45.5512,,,,,,,,,,,,,0,3.5715e-04,offset 43.41 mm > cap 40 mm
+a2,3,2,corrected,560.0000,640.0000,689.2335,610.3262,100.5018,22.1289,-25.9126,-9.5113,27.6030,27.6000,45.5512,True,True,True,0.0968,4,0.0907,1.8363,0.0074,0.0000,0.1944,0.0313,22.1251,510,9.6582,
+a3,4,3,corrected,629.0000,691.0000,629.2397,702.2801,14.4396,3.1752,-11.5403,-20.4441,23.4763,23.5000,22.1251,True,True,True,0.0448,4,0.0420,1.7588,0.0058,0.0000,0.1891,0.0235,3.1752,510,9.6083,
+a4,5,4,limit_reached,498.0000,743.0000,,,,,,,,,,,,,,,,,,,,,,0,1.9073e-06,call 4 > limit 3

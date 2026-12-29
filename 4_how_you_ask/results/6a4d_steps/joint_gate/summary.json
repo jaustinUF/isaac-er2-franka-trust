@@ -1,0 +1,114 @@
+{
+  "script": "stage6a4d_joint_gate_calc.py",
+  "created": "2026-12-13T15:35:37",
+  "rtb": "1.4.4",
+  "numpy": "1.26.4",
+  "cube_size_m": 0.05,
+  "hover_z_m": 0.15000000000000002,
+  "heading_deg": 0.0,
+  "radii_mm": [
+    5,
+    10,
+    20,
+    30,
+    40,
+    50,
+    60
+  ],
+  "n_dirs": 16,
+  "cap_mm": 40.0,
+  "cont_step_mm": 1.0,
+  "flip_rad": 0.05,
+  "corr_move_T_s": 2.0,
+  "stream_hz": 50.0,
+  "gate_margin": 1.5,
+  "worst_abs_dq_by_radius_rad": {
+    "5": 0.029070390990659112,
+    "10": 0.05893920208542802,
+    "20": 0.12136536719297752,
+    "30": 0.18816824169965973,
+    "40": 0.2603938289519221,
+    "50": 0.3398128610296718,
+    "60": 0.42927424451606444
+  },
+  "in_cap_worst_per_joint_rad": [
+    0.06456659209323848,
+    0.1452403951942205,
+    0.06543486566007584,
+    0.2603938289519221,
+    0.1475153659175838,
+    0.11232715323896825,
+    0.1342047562857649
+  ],
+  "in_cap_worst_rad": 0.2603938289519221,
+  "proposed_gate_overall_rad": 0.39059074342788314,
+  "proposed_gate_per_joint_rad": [
+    0.09684988813985772,
+    0.21786059279133074,
+    0.09815229849011375,
+    0.39059074342788314,
+    0.2212730488763757,
+    0.16849072985845237,
+    0.20130713442864734
+  ],
+  "flips": [],
+  "failures": [
+    {
+      "cx": 0.35,
+      "cy": 0.0,
+      "r_mm": 60,
+      "dir_deg": 157.5,
+      "gates": {
+        "solver": true,
+        "pos": true,
+        "tilt": true,
+        "heading": true,
+        "limits": false,
+        "seed_jump": true
+      }
+    },
+    {
+      "cx": 0.35,
+      "cy": 0.0,
+      "r_mm": 50,
+      "dir_deg": 180.0,
+      "gates": {
+        "solver": true,
+        "pos": true,
+        "tilt": true,
+        "heading": true,
+        "limits": false,
+        "seed_jump": true
+      }
+    },
+    {
+      "cx": 0.35,
+      "cy": 0.0,
+      "r_mm": 60,
+      "dir_deg": 180.0,
+      "gates": {
+        "solver": true,
+        "pos": true,
+        "tilt": true,
+        "heading": true,
+        "limits": false,
+        "seed_jump": true
+      }
+    },
+    {
+      "cx": 0.35,
+      "cy": 0.0,
+      "r_mm": 60,
+      "dir_deg": 202.5,
+      "gates": {
+        "solver": true,
+        "pos": true,
+        "tilt": true,
+        "heading": true,
+        "limits": false,
+        "seed_jump": true
+      }
+    }
+  ],
+  "n_corrections": 1008
+}
