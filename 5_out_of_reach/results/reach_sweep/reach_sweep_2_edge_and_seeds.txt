@@ -1,0 +1,40 @@
+gate edge 0.805657958984375 solver+limit edge 0.8068450927734376
+droop up 0.002 hover ok but correction refused beyond x= 0.8057
+droop up 0.004 hover ok but correction refused beyond x= 0.8057
+droop up 0.006 hover ok but correction refused beyond x= 0.8057
+droop up 0.008 hover ok but correction refused beyond x= 0.8057
+near edge centerline: smallest x passing 0.3037384033203125 solver ok w/ real limits only [(0.28, True, 0.104), (0.29, True, 0.008), (0.3, True, 0.039), (0.31, True, 0.069), (0.32, True, 0.099)]
+align dq: cube x, hover offset -> dq max / ok
+0.75 -0.005 0.035 j 4 True
+0.75 0.005 0.037 j 4 True
+0.75 -0.03 0.193 j 4 True
+0.78 -0.005 0.049 j 4 True
+0.78 0.005 0.054 j 4 True
+0.78 -0.03 0.253 j 4 True
+0.785 -0.005 0.054 j 4 True
+0.785 0.005 0.061 j 4 True
+0.785 -0.03 0.271 j 4 True
+0.79 -0.005 0.061 j 4 True
+0.79 0.005 0.071 j 4 True
+0.79 -0.03 0.293 j 4 True
+0.8 -0.005 0.088 j 4 True
+0.8 0.005 0.134 j 4 True
+0.8 -0.03 0.368 j 4 True
+0.805 -0.005 0.134 j 4 True
+0.805 0.005 hover refused
+0.805 -0.03 0.456 j 4 True
+side points refused
+(0.2, 0.7) r 0.728 ['seed_jump'] solver True jump j 3 2.36 margin 0.542 vis True
+   other-seed solutions passing all gates vs READY: 29 /40
+(0.1, 0.65) r 0.658 ['seed_jump'] solver True jump j 3 2.28 margin 0.622 vis True
+   other-seed solutions passing all gates vs READY: 27 /40
+(0.3, 0) r 0.3 ['limits'] solver True jump j 6 1.06 margin 0.039 vis True
+   other-seed solutions passing all gates vs READY: 10 /40
+(0.129, 0.52) r 0.536 ['seed_jump'] solver True jump j 3 2.17 margin 0.725 vis True
+   other-seed solutions passing all gates vs READY: 33 /40
+(0.85, 0) r 0.85 ['solver', 'pos', 'tilt', 'limits', 'seed_jump'] solver False jump j 7 3.41 margin -0.963 vis True
+(0.9, 0) r 0.9 ['solver', 'pos', 'tilt', 'limits', 'seed_jump'] solver False jump j 7 3.41 margin -0.954 vis True
+(0.95, 0) r 0.95 ['solver', 'pos', 'tilt', 'limits', 'seed_jump'] solver False jump j 7 3.41 margin -0.944 vis True
+(0.5, 0.75) r 0.901 ['solver', 'pos', 'tilt', 'limits', 'seed_jump'] solver False jump j 6 3.14 margin -0.955 vis True
+(0.0, 0.7) r 0.7 ['seed_jump'] solver True jump j 3 2.2 margin 0.7 vis True
+   other-seed solutions passing all gates vs READY: 26 /40

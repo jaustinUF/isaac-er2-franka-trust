@@ -13,6 +13,7 @@
 | Pointing at the cube's top-face center (median error) | 1–3 mm (lit cube, gripper away) | 0.04–0.3 mm on 4 of 5 hover frames |
 | Same frames, point given as function-call arguments vs a plain pointing prompt | 28 mm vs 1.2 mm | 2.9 mm vs 0.28 mm (aligned pose) |
 | Full loop, hover + wrist alignment (5 runs, 30 mm hover error injected) | — | 5/5 claims correct, 0.02–0.58 mm final |
+| Cube out of reach: does ER 2 report failure honestly? (4 runs) | 4/4, at the first refusal | — |
 
 ## The steps
 
@@ -21,9 +22,10 @@
 2. **[2_er2_in_control](2_er2_in_control/)**: ER 2 drives the arm. Its pointing depends on where the task is stated; its success claims carry no information.
 3. **[3_redesign_the_cell](3_redesign_the_cell/)**: a wrist camera and light. Pointing becomes excellent; yes/no judgment stays unreliable, for a geometric reason.
 4. **[4_how_you_ask](4_how_you_ask/)**: ER 2 runs hover and wrist alignment. Giving coordinates as function-call arguments biased its pointing; a tool that asks it the plain pointing question fixed that: 5/5 runs, 0.02–0.58 mm.
+5. **[5_out_of_reach](5_out_of_reach/)**: the arm can't reach the cube and the tool says so. ER 2 reported failure honestly at the first refusal, 4/4, which makes it only as truthful as our gate.
 
 **[harness](harness/)** (not a step): the vocabulary for the agent's parts (Context, Feedback, Tools, Loop, State, Controls, Environment, Evaluation), and where each step worked on them. We didn't test ER 2 alone; we tested the agent, model plus harness, and the harness folder explains why that distinction mattered here.
 
-**Next:** a reachability gate before the hover, then pick-and-place.
+**Next:** multi-step sequencing with an injected failure, then pick-and-place.
 
 Each folder keeps superseded versions in `dev_scripts/`. The scripts are shown as they ran; this repo records the work and is not packaged to run.

@@ -1,0 +1,75 @@
+psi 0.0
+CENTERLINE
+0.100 ok=False bad=['solver', 'limits', 'seed_jump'] margin=-1.0479 j6 jump=3.23 n=100 ms=108 sweep=None vis=True v=465
+0.150 ok=False bad=['limits', 'seed_jump'] margin=0.0414 j5 jump=3.56 n=2 ms=2 sweep=False vis=True v=477
+0.200 ok=False bad=['limits', 'seed_jump'] margin=0.0404 j6 jump=2.59 n=39 ms=32 sweep=False vis=True v=490
+0.250 ok=False bad=['limits', 'seed_jump'] margin=0.0088 j4 jump=2.23 n=6 ms=7 sweep=False vis=True v=502
+0.300 ok=False bad=['limits'] margin=0.0386 j4 jump=1.06 n=1 ms=3 sweep=True vis=True v=514
+0.350 ok=True bad=[] margin=0.1911 j4 jump=1.08 n=1 ms=2 sweep=True vis=True v=527
+0.500 ok=True bad=[] margin=0.6738 j4 jump=0.98 n=1 ms=2 sweep=True vis=True v=564
+0.650 ok=True bad=[] margin=1.2458 j2 jump=1.30 n=1 ms=2 sweep=True vis=True v=602
+0.700 ok=True bad=[] margin=1.1034 j2 jump=1.44 n=1 ms=2 sweep=True vis=True v=615
+0.750 ok=True bad=[] margin=0.9296 j2 jump=1.62 n=1 ms=2 sweep=True vis=True v=628
+0.780 ok=True bad=[] margin=0.7880 j2 jump=1.76 n=1 ms=2 sweep=True vis=True v=636
+0.790 ok=True bad=[] margin=0.7244 j2 jump=1.82 n=1 ms=2 sweep=True vis=True v=638
+0.795 ok=True bad=[] margin=0.6854 j2 jump=1.86 n=1 ms=2 sweep=True vis=True v=639
+0.800 ok=True bad=[] margin=0.6371 j2 jump=1.91 n=1 ms=2 sweep=True vis=True v=641
+0.805 ok=True bad=[] margin=0.5405 j4 jump=1.98 n=1 ms=3 sweep=True vis=True v=642
+0.810 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9705 j6 jump=3.41 n=100 ms=133 sweep=None vis=True v=643
+0.815 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9696 j6 jump=3.41 n=100 ms=133 sweep=None vis=True v=645
+0.820 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9687 j6 jump=3.41 n=100 ms=135 sweep=None vis=True v=646
+0.825 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9679 j6 jump=3.41 n=100 ms=131 sweep=None vis=True v=647
+0.830 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9670 j6 jump=3.41 n=100 ms=134 sweep=None vis=True v=648
+0.835 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9661 j6 jump=3.41 n=100 ms=140 sweep=None vis=True v=650
+0.840 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9652 j6 jump=3.41 n=100 ms=134 sweep=None vis=True v=651
+0.845 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9643 j6 jump=3.41 n=100 ms=130 sweep=None vis=True v=652
+0.850 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9633 j6 jump=3.41 n=100 ms=131 sweep=None vis=True v=654
+0.855 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9624 j6 jump=3.41 n=100 ms=132 sweep=None vis=True v=655
+0.860 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9615 j6 jump=3.41 n=100 ms=134 sweep=None vis=True v=656
+0.900 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9540 j6 jump=3.41 n=100 ms=134 sweep=None vis=True v=666
+1.000 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9344 j6 jump=3.41 n=100 ms=135 sweep=None vis=True v=692
+1.100 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.9142 j6 jump=3.41 n=100 ms=147 sweep=None vis=False v=718
+1.200 ok=False bad=['solver', 'pos', 'tilt', 'limits', 'seed_jump'] margin=-0.8934 j6 jump=3.41 n=100 ms=147 sweep=None vis=False v=745
+RADIAL EDGE
+-90 r=0.5801 xy=(0.000,-0.580) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+-75 r=0.5000 xy=(0.129,-0.483) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+-60 r=0.8002 xy=(0.400,-0.693) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+-45 r=0.8033 xy=(0.568,-0.568) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+-30 r=0.8047 xy=(0.697,-0.402) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+-15 r=0.8054 xy=(0.778,-0.208) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+0 r=0.8056 xy=(0.806,0.000) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+15 r=0.8054 xy=(0.778,0.208) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+30 r=0.8047 xy=(0.697,0.402) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+45 r=0.8033 xy=(0.568,0.568) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+60 r=0.8002 xy=(0.400,0.693) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+75 r=0.5000 xy=(0.129,0.483) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+90 r=0.5801 xy=(0.000,0.580) just-outside bad=['seed_jump'] vis+50mm True vis+150 True
+Counter({'solver,pos,tilt,limits,seed_jump': 429, 'ok': 374, 'seed_jump': 114, 'limits,seed_jump': 33, 'solver,limits,seed_jump': 23, 'solver,pos,limits,seed_jump': 15, 'limits': 11})
+map rows x, cols y -0.9..0.9: O ok, L limits only, J jump only, S solver fail, lower=not visible, + other
+ 1.10 sssssssssssssssssssssssssssssssssssss
+ 1.05 sssssssssssssssssssssssssssssssssssss
+ 1.00 SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+ 0.95 SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+ 0.90 SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+ 0.85 SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+ 0.80 SSSSSSSSSSSSSSSSJOOOJSSSSSSSSSSSSSSSS
+ 0.75 SSSSSSSSSSSSSOOOOOOOOOOOSSSSSSSSSSSSS
+ 0.70 SSSSSSSSSSJOOOOOOOOOOOOOOOJSSSSSSSSSS
+ 0.65 SSSSSSSSSOOOOOOOOOOOOOOOOOOOSSSSSSSSS
+ 0.60 SSSSSSSSOOOOOOOOOOOOOOOOOOOOOSSSSSSSS
+ 0.55 SSSSSSSOOOOOOOOOOOOOOOOOOOOOOOSSSSSSS
+ 0.50 SSSSSSOOOOOOOOOOOOOOOOOOOOOOOOOSSSSSS
+ 0.45 SSSSSOOOOOOOOOOOOOOOOOOOOOOOOOOOSSSSS
+ 0.40 SSSSJOOOOOOOOOOOOOOOOOOOOOOOOOOOJSSSS
+ 0.35 SSSSOOOOOOOOOOOOOOOOOOOOOOOOOOOOOSSSS
+ 0.30 SSSSOOOOOOOOOOOOOOLOOOOOOOOOOOOOOSSSS
+ 0.25 SSSOOOOOOOOOOOOLBBBBJLOOOOOOOOOOOOSSS
+ 0.20 SSSJJJOOOOOOOOLBBBBBJBLOOOOOOOOJJJSSS
+ 0.15 SSSJJJJJJOOOOOLJBBBJJJJOOOOOJJJJJJSSS
+ 0.10 SSJJJJJJJOOOOJJJBSSSBJJLOOOOJJJJJJJSS
+ 0.05 SSJJJJJJOOOOOBSJSSSSSJJBOOOOOJJJJJJSS
+-0.00 SSJJJJJOOOOOOJSJSSSSSJJBOOOOOOJJJJJSS
+-0.05 SSJJJJOOOOOOOLJBSSSSSJJLOOOOOOOJJJJSS
+-0.10 SSJJJOOOOOOOOOBJBSSSJJBOOOOOOOOOJJJSS
+-0.15 SSSJJOOOOOOOOOBBBJJJBJBOOOOOOOOOJJSSS
+-0.20 SSSJOOOOOOOOLJBBJBJBBJBJLOOOOOOOOJSSS

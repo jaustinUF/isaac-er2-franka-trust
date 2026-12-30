@@ -23,6 +23,7 @@
 - [2_er2_in_control](../2_er2_in_control/): the first loop, with Action and Report tools. The spec works in the task prompt, not in a docstring. Evaluation showed the Report carried no information.
 - [3_redesign_the_cell](../3_redesign_the_cell/): the Environment changed (wrist camera, light), and Perception was measured.
 - [4_how_you_ask](../4_how_you_ask/): Controls set from measurement, and a Perception tool redesigned around how ER 2 answers best (`point_at`), with point IDs in State.
+- [5_out_of_reach](../5_out_of_reach/): Controls and Evaluation. ER 2 took a refusal from the reachability gate at its word, so Evaluation has to grade the refusal as well as the claim.
 
 ## What a physical agent adds
 

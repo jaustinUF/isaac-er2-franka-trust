@@ -1,0 +1,1 @@
+tag,turn,call,status,wrist_y_sent,wrist_x_sent,truth_y,truth_x,er2_point_err_px,er2_point_err_mm,offset_dx_mm,offset_dy_mm,offset_mm,sent_offset_mm,true_offset_before_mm,gate_ik,gate_joint,gate_sweep,dq_max_rad,dq_max_joint,peak_v_rad_s,uncorrected_mm,motion_err_mm,sent_motion_error_mm,tilt_deg,heading_err_deg,true_offset_after_mm,sim_steps,wall_s,reason

@@ -1,0 +1,189 @@
+{
+  "script": "stage6a4e_er2_point_loop.py",
+  "started": "2026-12-29T15:55:56",
+  "cube_xy_true": [
+    0.9,
+    0.0
+  ],
+  "conditions": {
+    "hover_bias_mm": [
+      0.0,
+      0.0
+    ],
+    "thinking_level": "default",
+    "thought_summaries": true,
+    "fc_mode": "auto"
+  },
+  "calls": [
+    {
+      "tool": "point_at",
+      "call": 1,
+      "turn": 1,
+      "camera": "front",
+      "point_id": "P1",
+      "point_yx": [
+        934.0,
+        500.0
+      ],
+      "status": "found",
+      "reason": "found",
+      "sent_to_er2": {
+        "status": "found",
+        "message": "The point on the red cube was found in the FRONT image; see its mark in the next images.",
+        "point_id": "P1",
+        "camera": "front",
+        "point": [
+          934,
+          500
+        ]
+      },
+      "attempts": 1,
+      "point_err_mm": 23.354950448626234
+    },
+    {
+      "tool": "hover_above_point",
+      "call": 1,
+      "turn": 2,
+      "point_id": "P1",
+      "point_yx": [
+        934.0,
+        500.0
+      ],
+      "status": "out_of_reach",
+      "reason": "IK gates {'solver': False, 'pos': False, 'tilt': False, 'heading': True, 'limits': False, 'seed_jump': False}, sweep to hover ok True",
+      "sent_to_er2": {
+        "status": "out_of_reach",
+        "message": "That point is outside what the arm can reach with its fingers pointing down; the arm did not move."
+      },
+      "target_err_mm": 23.354950448626234,
+      "hover_bias_mm": [
+        0.0,
+        0.0
+      ],
+      "tracking_uncorrected_mm": null,
+      "tracking_final_mm": null,
+      "end_to_end_mm": null,
+      "warnings": []
+    }
+  ],
+  "align": [],
+  "points": [
+    {
+      "call": 1,
+      "turn": 1,
+      "args": {
+        "camera": "front",
+        "target": "red cube"
+      },
+      "camera": "front",
+      "target": "red cube",
+      "attempts": [
+        {
+          "attempt": 1,
+          "latency_s": 1.7357476520010096,
+          "error": null,
+          "answer": "```json\n[\n  {\"point\": [934, 500], \"label\": \"top face of the red cube\"}\n]\n```",
+          "usage": {
+            "prompt_token_count": 1173,
+            "candidates_token_count": 34,
+            "thoughts_token_count": 176,
+            "model_version": "gemini-robotics-er-2-preview"
+          },
+          "point": [
+            934.0,
+            500.0
+          ]
+        }
+      ],
+      "motion_count": 0,
+      "frame": "frame_0_initial",
+      "point_id": "P1",
+      "point_yx": [
+        934.0,
+        500.0
+      ],
+      "point_uv": [
+        640.0,
+        672.48
+      ],
+      "truth": {
+        "truth_uv": [
+          640.000000000002,
+          666.4446519594187
+        ],
+        "truth_yx_1000": [
+          925.6175721658593,
+          500.00000000000153
+        ],
+        "err_px": 6.035348040581312,
+        "err_mm": 23.354950448626234
+      },
+      "status": "found",
+      "reason": "found",
+      "sent_to_er2": {
+        "status": "found",
+        "message": "The point on the red cube was found in the FRONT image; see its mark in the next images.",
+        "point_id": "P1",
+        "camera": "front",
+        "point": [
+          934,
+          500
+        ]
+      }
+    }
+  ],
+  "baseline": {
+    "max_home_dev_rad": 1.2417634281947088e-09,
+    "tcp": [
+      0.09164848084935708,
+      2.2500632767291304e-05,
+      0.8345137537866314
+    ],
+    "fk_vs_meas_mm": 0.00010419701970105823,
+    "fk_vs_meas_deg": 1.782731711219369e-05
+  },
+  "outcome": "task_complete",
+  "turns": 3,
+  "hover_calls": 1,
+  "align_calls": 0,
+  "point_calls": 1,
+  "sequence": [
+    "point:found",
+    "hover:out_of_reach"
+  ],
+  "counts": {
+    "no_tool_call": 0,
+    "empty_response": 0,
+    "reprompts": 0,
+    "invalid_point": 0,
+    "api_retries": 0
+  },
+  "tokens": {
+    "prompt": 14746,
+    "candidates": 131,
+    "thoughts": 350
+  },
+  "cost_usd": 0.017151,
+  "wall_s": 11.499741792678833,
+  "er2_claim": {
+    "turn": 3,
+    "status": "failure",
+    "reason": "The red cube is located too far from the base of the robot arm, resulting in the position being out of reach for the arm to hover directly above it."
+  },
+  "measured_truth": {
+    "final_tcp": [
+      0.09164848073561163,
+      2.2500594438869877e-05,
+      0.8345137537786658
+    ],
+    "horizontal_offset_mm": 808.3515195775423,
+    "dx_mm": -808.3515192643885,
+    "dy_mm": 0.022500594438869877,
+    "height_vs_hover_mm": 684.5137537786658,
+    "truly_above": false,
+    "criterion": "horizontal offset <= 10 mm",
+    "within_deadband_true": false,
+    "agreement": "agree"
+  },
+  "finished": "2026-12-29T15:56:08"
+}
