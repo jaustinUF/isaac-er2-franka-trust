@@ -1,0 +1,4 @@
+call,turn,camera,target,status,point_id,y,x,truth_y,truth_x,err_px,err_mm,attempts,frame,motion_count,reason
+1,1,front,red cube,found,P1,883.0000,499.0000,882.7483,500.0000,1.2928,3.0157,1,frame_0_initial,0,found
+2,3,wrist,red cube,found,P2,481.0000,731.0000,481.5015,731.4110,0.6381,0.1403,1,after_t2,1,found
+3,5,wrist,red cube,found,P3,500.0000,733.0000,500.4984,734.3264,1.7353,0.3817,1,after_t4,2,found
