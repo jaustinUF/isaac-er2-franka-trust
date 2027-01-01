@@ -1,0 +1,5 @@
+turn,tool,status,named_cube,nearest_cube,true_offset_mm,above,tcp_x,tcp_y,tcp_z
+4,hover_above_point,reached,blue,blue,3.0039,True,0.4971,-0.1509,0.1500
+6,align_to_point,corrected,blue,blue,0.0677,True,0.4999,-0.1500,0.1500
+8,align_to_point,within_deadband,blue,blue,0.0676,True,0.4999,-0.1500,0.1500
+9,final_hold,final_hold,,blue,0.0677,True,0.4999,-0.1500,0.1500

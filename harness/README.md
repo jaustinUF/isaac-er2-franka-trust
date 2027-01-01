@@ -24,6 +24,7 @@
 - [3_redesign_the_cell](../3_redesign_the_cell/): the Environment changed (wrist camera, light), and Perception was measured.
 - [4_how_you_ask](../4_how_you_ask/): Controls set from measurement, and a Perception tool redesigned around how ER 2 answers best (`point_at`), with point IDs in State.
 - [5_out_of_reach](../5_out_of_reach/): Controls and Evaluation. ER 2 took a refusal from the reachability gate at its word, so Evaluation has to grade the refusal as well as the claim.
+- [6_multi_step](../6_multi_step/): Context, State and Evaluation. ER 2 tracked two goals from its conversation history alone. A mandatory order written in the Context was broken 1 run in 3, so a rule that must hold belongs in Controls, and Evaluation needs a rule check beside the claim check.
 
 ## What a physical agent adds
 
