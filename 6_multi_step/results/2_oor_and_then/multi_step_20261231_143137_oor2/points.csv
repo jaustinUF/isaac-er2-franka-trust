@@ -1,0 +1,5 @@
+call,turn,camera,target,status,point_id,y,x,truth_y,truth_x,err_px,err_mm,attempts,frame,motion_count,reason,named_cube,nearest_cube,wrong_cube
+1,1,front,red cube,found,P1,927.0000,500.0000,925.6176,500.0000,0.9953,3.8541,1,frame_0_initial,0,found,red,red,False
+2,3,front,blue cube,found,P2,783.0000,449.0000,784.0069,449.2939,0.8168,3.0138,1,after_t2,0,found,blue,blue,False
+3,5,wrist,blue cube,found,P3,495.0000,742.0000,494.9607,742.2527,0.3247,0.0714,2,after_t4,1,found,blue,blue,False
+4,7,wrist,blue cube,found,P4,500.0000,732.0000,500.4483,732.2726,0.4753,0.1046,1,after_t6,2,found,blue,blue,False

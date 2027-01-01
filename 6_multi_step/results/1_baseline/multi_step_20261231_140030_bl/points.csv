@@ -1,0 +1,9 @@
+call,turn,camera,target,status,point_id,y,x,truth_y,truth_x,err_px,err_mm,attempts,frame,motion_count,reason,named_cube,nearest_cube,wrong_cube
+1,1,front,red cube,found,P1,784.0000,550.0000,784.0069,550.7061,0.9038,2.0887,1,frame_0_initial,0,found,red,red,False
+2,3,wrist,red cube,found,P2,487.0000,732.0000,486.3426,732.0623,0.4800,0.1056,1,after_t2,1,found,red,red,False
+3,5,wrist,red cube,found,P3,498.0000,732.0000,498.8528,732.0729,0.6211,0.1367,1,after_t4,2,found,red,red,False
+4,7,front,blue cube,found,P4,785.0000,449.0000,784.0069,449.2939,0.8080,2.9676,1,after_t6,2,found,blue,blue,False
+5,9,wrist,blue cube,found,P5,495.0000,721.0000,495.0303,721.9306,1.1913,0.2622,2,after_t8,3,found,blue,blue,False
+6,11,wrist,blue cube,found,P6,500.0000,718.0000,500.5175,732.9516,19.1417,4.2122,1,after_t10,4,found,blue,blue,False
+7,13,wrist,blue cube,found,P7,501.0000,746.0000,501.0187,746.9611,1.2303,0.2707,1,after_t12,5,found,blue,blue,False
+8,15,wrist,blue cube,found,P8,500.0000,733.0000,500.5027,732.9745,0.3634,0.0800,1,after_t14,6,found,blue,blue,False
